@@ -6,75 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>expansion</title>
   <style>
-code{white-space: pre-wrap;}
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-
-ul.task-list[class]{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-font-size: inherit;
-width: 0.8em;
-margin: 0 0.8em 0.2em -1.6em;
-vertical-align: middle;
-}
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
-</style>
-  <style type="text/css">a {text-decoration: none;}
-h1 {font-size: 28px;}
-h2 {font-size: 22px;}
-h3 {font-size: 18px;}
-h4 {font-size: 16px;}
-body {
-background-color: #fdf6e3;
-margin: 40px;
-padding: 20px;
-border: 2px solid gray;
-border-radius: 10px;
-font-size: 16px;
-}
-table, th, td {
-background-color: #eee8d5;
-border: 1px solid gray;
-border-collapse: collapse;
-padding: 6px;
-font-size: 16px;
-}
-code {
-background-color: #f6f8fa;
-padding: 6px;
-border-radius: 3px;
-font-size: 14px;
-}
-pre {
-overflow: hidden;
-padding: 0px 16px;
-background-color: #f6f8fa;
-border: 2px solid gray;
-border-radius: 6px;
-line-height: 1.9;
-font-size: 14px;
-}
-</style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="data:text/css,a%20%7Btext%2Ddecoration%3A%20none%3B%7D%0Ah1%20%7Bfont%2Dsize%3A%2028px%3B%7D%0Ah2%20%7Bfont%2Dsize%3A%2022px%3B%7D%0Ah3%20%7Bfont%2Dsize%3A%2018px%3B%7D%0Ah4%20%7Bfont%2Dsize%3A%2016px%3B%7D%0Abody%20%7B%0Abackground%2Dcolor%3A%20%23fdf6e3%3B%0Amargin%3A%2040px%3B%0Apadding%3A%2020px%3B%0Aborder%3A%202px%20solid%20gray%3B%0Aborder%2Dradius%3A%2010px%3B%0Afont%2Dsize%3A%2016px%3B%0A%7D%0Atable%2C%20th%2C%20td%20%7B%0Abackground%2Dcolor%3A%20%23eee8d5%3B%0Aborder%3A%201px%20solid%20gray%3B%0Aborder%2Dcollapse%3A%20collapse%3B%0Apadding%3A%206px%3B%0Afont%2Dsize%3A%2016px%3B%0A%7D%0Acode%20%7B%0Abackground%2Dcolor%3A%20%23f6f8fa%3B%0Apadding%3A%206px%3B%0Aborder%2Dradius%3A%203px%3B%0Afont%2Dsize%3A%2014px%3B%0A%7D%0Apre%20%7B%0Aoverflow%3A%20hidden%3B%0Apadding%3A%200px%2016px%3B%0Abackground%2Dcolor%3A%20%23f6f8fa%3B%0Aborder%3A%202px%20solid%20gray%3B%0Aborder%2Dradius%3A%206px%3B%0Aline%2Dheight%3A%201%2E9%3B%0Afont%2Dsize%3A%2014px%3B%0A%7D%0A" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
 </head>
 <body>
 <h2 id="macro-variable-expansion">Macro Variable Expansion</h2>
 <blockquote>
 <p>Feature added in v1.2</p>
 </blockquote>
-<p>When expanding macro variables into a string by enclosing them in
-square brackets <code>[]</code>, the following specifications are now
-supported.</p>
+<p>When expanding macro variables into a string by enclosing them in square brackets <code>[]</code>, the following specifications are now supported.</p>
 <h2 id="format-specification">(1) Format Specification</h2>
-<p>You can specify the format by prefixing the variable name with a
-colon, as shown below:</p>
+<p>You can specify the format by prefixing the variable name with a colon, as shown below:</p>
 <pre><code>
 [%fmt:var]
 
  </code></pre>
-<p>Prior to v1.2, this had to be specified using the <code>fmt</code>
-command, for example:</p>
+<p>Prior to v1.2, this had to be specified using the <code>fmt</code> command, for example:</p>
 <pre><code>
 tip&gt; @ x=exp(10)
 
@@ -83,23 +40,19 @@ tip&gt; prn [x]
   2.20e+04
 
  </code></pre>
-<p>However, from v1.2 onwards, you can combine multiple formats in a
-single line like this:</p>
+<p>However, from v1.2 onwards, you can combine multiple formats in a single line like this:</p>
 <pre><code>
 tip&gt; fmt reset
 tip&gt; prn default format: [x], specified format: [%10.2e:x]
 default format: 22026.465795, specified format:   2.20e+04
 
  </code></pre>
-<h2 id="evaluating-and-expanding-mathematical-expressions">(2)
-Evaluating and Expanding Mathematical Expressions</h2>
+<h2 id="evaluating-and-expanding-mathematical-expressions">(2) Evaluating and Expanding Mathematical Expressions</h2>
 <pre><code>
 [expr(var)]
 
  </code></pre>
-<p>You can now write a mathematical expression containing macro
-variables inside the square brackets <code>[]</code> and expand the
-calculated result into a string.</p>
+<p>You can now write a mathematical expression containing macro variables inside the square brackets <code>[]</code> and expand the calculated result into a string.</p>
 <p>Example:</p>
 <pre><code>
 tip&gt; @ pi=acos(-1)
@@ -108,10 +61,7 @@ tip&gt; prn [2*pi]
 6.2831853072
 
  </code></pre>
-<p>As a side note, <code>2*[pi]</code> is evaluated after
-<code>pi</code> is expanded into a string, whereas <code>[2*pi]</code>
-performs the calculation first and then expands the result into a
-string.</p>
+<p>As a side note, <code>2*[pi]</code> is evaluated after <code>pi</code> is expanded into a string, whereas <code>[2*pi]</code> performs the calculation first and then expands the result into a string.</p>
 <p>Example:</p>
 <pre><code>
 tip&gt; calc 2*[pi]
@@ -121,21 +71,101 @@ tip&gt; calc [2*pi]
 [6.2831853072] -&gt; [6.2831853072]
 
  </code></pre>
-<p>Expression evaluation can be used simultaneously with format
-specification.</p>
+<p>Expression evaluation can be used simultaneously with format specification.</p>
 <p>Example:</p>
 <pre><code>
 tip&gt; prn [%.2f:2*pi]
 6.28
 
  </code></pre>
-<p>You can also include spaces in the format separator and within the
-mathematical expression.</p>
+<p>You can also include spaces in the format separator and within the mathematical expression.</p>
 <p>Example:</p>
 <pre><code>
 tip&gt; prn [%.2f : 2 * pi]
 6.28
 
+ </code></pre>
+<h2 id="recursive-expansion-of-macro-variables">(3) Recursive expansion of macro variables</h2>
+<p>Macro variables can be expanded recursively to a depth of one level.</p>
+<p>Example</p>
+<pre><code>
+tip&gt; @ n = 1
+tip&gt; @ n1 = 1
+
+tip&gt; prn [n1]    ;# expand [n1] -&gt; 1
+1
+
+tip&gt; prn [n[n]]  ;# expand [n[n]] -&gt; [n1] -&gt; 1
+1
+
+tip&gt; prn [n[n[n]]] ;# 2nd level depth expansion is not available
+[n[n[n]]]
+ </code></pre>
+<h2 id="pseudo-array-using-recursive-expansion">(4) Pseudo-array using recursive expansion</h2>
+<p>Example</p>
+<pre><code>
+tip&gt; do n 1 3
+loop&gt; @ x[n] = [n]  ;# make 1-dimension pseudo-array
+loop&gt; end
+
+tip&gt; ls x?          ;# actually scalar variable has name with index 
+x1 : number [1]
+x2 : number [2]
+x3 : number [3]
+
+tip&gt; do n 1 3
+loop&gt; prn [x[n]]     ;# expand 1-dimension pseudo-array
+loop&gt; end
+1
+2
+3
+
+tip&gt; do n 1 3
+loop&gt; do m 1 2
+loop&gt; @ x[n][m] = 10*[n]+[m]  ;# make 2-dimension pseudo-array
+loop&gt; end
+loop&gt; end
+
+tip&gt; ls x??          ;# actually scalar variable has name with index 
+x11 : number [11]
+x12 : number [12]
+x21 : number [21]
+x22 : number [22]
+x31 : number [31]
+x32 : number [32]
+
+tip&gt; do n 1 3
+loop&gt; do m 1 2
+loop&gt; prn [x[n][m]]     ;# expand 2-dimension pseudo-array
+loop&gt; end
+loop&gt; end
+11
+12
+21
+22
+31
+32
+ </code></pre>
+<h2 id="dictionaly-using-recursive-expansion">(5) Dictionaly using recursive expansion</h2>
+<pre><code>
+tip&gt; @ dict = &quot;red:1 blue:2 green:3&quot;
+
+tip&gt; for s ([dict])
+loop&gt; split s :
+loop&gt; @ x[s1] = [s2]
+loop&gt; end
+
+tip&gt; ls x*
+xblue : number [2]
+xgreen : number [3]
+xred : number [1]
+
+tip&gt; for key (red blue green)
+loop&gt; prn [x[key]]
+loop&gt; end
+1
+2
+3
  </code></pre>
 </body>
 </html>
